@@ -1,0 +1,4 @@
+2b0664b Merge pull request #7 from lrdaria/feature-clearance-reqs
+39111a0 feat: implemented BDD clearance prototype. Resolves #2
+dacc189 Merge pull request #6 from lrdaria/feature-user-profile
+c122161 feat: added basic profile logic. Resolves #5
