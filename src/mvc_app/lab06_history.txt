@@ -1,0 +1,3 @@
+525adf5 feat: implemented MVC architecture for registration
+2b0664b Merge pull request #7 from lrdaria/feature-clearance-reqs
+39111a0 feat: implemented BDD clearance prototype. Resolves #2
