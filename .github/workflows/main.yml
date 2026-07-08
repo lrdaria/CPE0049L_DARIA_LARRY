@@ -1,0 +1,47 @@
+name: Software Design Final CI
+
+on:
+  push:
+    branches:
+      - final-exam-submission
+
+  pull_request:
+    branches:
+      - final-exam-submission
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Flake8
+        run: |
+          python -m flake8 \
+            src/auth_service \
+            src/course_service \
+            src/enrollment_service \
+            src/shared \
+            test_factory.py \
+            test_strategy.py \
+            test_jwt.py
+
+      - name: Run Bandit
+        run: |
+          python -m bandit -r src
+
+      - name: Run Pytest
+        run: |
+          python -m pytest --cov=src --cov-fail-under=85
