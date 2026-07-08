@@ -313,4 +313,23 @@ The new architecture improves:
 - Extensibility
 - Code organization
 
+# 11. JWT Cryptographic Handshake
+
+The authentication service uses JSON Web Tokens (JWT) with the HS256 signing algorithm.
+
+Authentication Process:
+
+1. The client submits a username and password.
+2. The Authentication Service validates the credentials.
+3. A JWT is generated and digitally signed using the server's secret key.
+4. The signed JWT is returned to the client.
+5. The client stores the token.
+6. Every protected request includes the token using:
+
+Authorization: Bearer <JWT_TOKEN>
+
+7. The server verifies the JWT signature before allowing access to protected resources.
+
+This provides stateless authentication while ensuring token integrity and authenticity.
+
 All AI-generated code was manually reviewed, corrected when necessary, and tested before inclusion in the project.
