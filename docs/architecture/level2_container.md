@@ -2,27 +2,34 @@
 
 ```mermaid
 graph TD
-User((Professor))
 
-subgraph Faculty Portal System
-UI[Web Application<br/>(React.js)]
-API[API Gateway<br/>(Python FastAPI)]
-DB[(Primary Database<br/>(PostgreSQL))]
+User((Student))
+
+subgraph Course Enrollment Platform
+
+Gateway[API Gateway]
+
+Course[Course Service]
+
+Enrollment[Enrollment Service]
+
+Auth[Authentication Service]
+
+DB[(Course Database)]
+
 end
 
-AD[Active Directory]
-Canvas[Canvas LMS API]
+User -->|HTTPS| Gateway
 
-%% Relationships
-User -->|HTTPS Request| UI
-UI -->|JSON / REST| API
-API -->|SQL Queries| DB
+Gateway --> Course
 
-API -->|LDAP Auth| AD
-API -->|REST| Canvas
+Gateway --> Enrollment
 
-%% Styling
-style UI fill:#fbbf24,color:#000
-style API fill:#fbbf24,color:#000
-style DB fill:#004b23,color:#fff
+Gateway --> Auth
+
+Course --> DB
+
+Enrollment --> DB
+
+Auth --> DB
 ```
